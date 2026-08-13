@@ -1,0 +1,454 @@
+Here are the MD files for **Phase 1: Basic UI & Editing**.
+
+Use them like this:
+
+1. Put the files under `docs/phase1/` in your repo.  
+2. Have your team read `Phase1_Loop_Engineer_Prompt.md` first.  
+3. Have them work through `Phase1_Backlog.md` in priority order.  
+4. Start with `BL-000` so the build becomes clean before adding more features.
+
+---
+
+### `Phase1_Basic_UI_Editing.md`
+
+```markdown
+# Phase 1: Basic UI & Editing
+
+## Project
+Willi AI Editor Pro
+
+## Objective
+Build a stable, usable foundation for a professional AI-powered video editor with:
+
+- A timeline UI showing tracks and clips.
+- Basic editing tools: trim, split, ripple, roll.
+- Media import and library management.
+- Basic playback controls.
+
+## Constraints
+- Must run on Windows with .NET 8 and WinForms.
+- Must use the existing Clean Architecture, DI, EventBus, and Command patterns.
+- Must remain usable with free/open-source dependencies.
+- Paid AI APIs are optional, not required for Phase 1.
+- No AI-powered editing features in Phase 1.
+
+## In Scope
+
+### 1. UI Layout
+- Main window with:
+  - Menu bar: File, Edit, View, AI, Help.
+  - Toolbar with file, edit, and playback actions.
+  - Left panel: Media Library and Effects.
+  - Center panel: Preview and Timeline.
+  - Right panel: Properties and Mixer.
+  - Status bar with time and playback state.
+
+### 2. Timeline UI
+- Draw time ruler with time labels.
+- Draw playhead line.
+- Draw track lanes:
+  - Video tracks.
+  - Audio tracks.
+- Render clip blocks with basic visual representation.
+- Support hit testing for future drag-and-drop and selection.
+
+### 3. Media Import & Library Management
+- Add media via toolbar/menu.
+- Add media via drag-and-drop into the Media Library.
+- Show media list with:
+  - Thumbnail.
+  - Filename.
+  - Duration.
+  - Resolution/sample rate if available.
+- Remove media from library.
+- Keep media associated with the project.
+
+### 4. Basic Playback
+- Play / Pause / Stop controls.
+- Space toggles Play/Pause.
+- Time display in `HH:MM:SS.mmm`.
+- Playhead advances during playback.
+- Timeline scrubbing by clicking/dragging on ruler.
+- Preview window renders a placeholder frame until real rendering is available.
+
+### 5. Basic Editing Tools
+- Trim start: set clip start to playhead.
+- Trim end: set clip end to playhead.
+- Split: split a clip at the playhead into two clips.
+- Ripple delete: delete clip and close the gap.
+- Roll edit: adjust the boundary between two adjacent clips without changing total duration.
+- Undo/redo support for all editing operations.
+
+### 6. Project Persistence
+- Create new project.
+- Open project.
+- Save project.
+- Save project as.
+- Save and restore:
+  - Media library entries.
+  - Tracks.
+  - Clips.
+  - Playhead position.
+  - Timeline state.
+
+## User Stories
+- As a user, I can create a project and import footage.
+- As a user, I can see imported media in the library.
+- As a user, I can drag media to the timeline and create clips.
+- As a user, I can move the playhead, play, pause, and stop.
+- As a user, I can trim and split clips.
+- As a user, I can undo/redo my edits.
+- As a user, I can save the project and reopen it later.
+
+## Acceptance Criteria
+- `dotnet build` succeeds with 0 errors.
+- `dotnet test` passes.
+- App launches without unhandled exceptions.
+- Media import works from file dialog and drag-and-drop.
+- Timeline displays clips correctly.
+- Playback moves the playhead.
+- Trim, split, ripple, and roll commands modify the timeline and can be undone.
+- Save/load preserves the timeline and media library.
+
+## Non-Goals / Out of Scope
+- No video export/render pipeline.
+- No effects or transitions.
+- No color grading.
+- No AI analysis.
+- No multi-camera editing.
+- No collaboration features.
+```
+
+---
+
+### `Phase1_Implementation_Status.md`
+
+```markdown
+# Phase 1 Implementation Status
+
+> This is the working status from the codebase.  
+> It is not a replacement for a running build. The immediate goal is to get the build green.
+
+## Overall Architecture vs Phase 1 Completion
+
+The overall architecture may look complete, but that is not the same as product completion.
+
+| Layer | Status |
+|---|---|
+| Clean Architecture & DI | High |
+| EventBus | High |
+| Command Pattern Foundation | Medium |
+| UI Layout | Medium |
+| Timeline Visualization | Medium |
+| Timeline Interaction | Low |
+| Media Import | Low |
+| Playback Engine | Low |
+| Editing Tools | Low |
+| Build Stability | Blocked |
+
+## Current Weighted Estimate
+
+| Category | Completed % | Notes |
+|---|---|---|
+| UI Framework & Layout | 90% | Structure exists, needs polish |
+| Timeline Visualization | 80% | Renders tracks/clips, needs interaction |
+| Event-Driven Architecture | 85% | Events defined, some args incomplete |
+| Service Interfaces | 95% | Interfaces defined, implementations missing |
+| AI Service Foundation | 70% | Providers stubbed |
+| Dependency Injection | 90% | DI configured |
+| Project Management UI | 75% | Menu exists, service methods missing |
+| Playback Controls UI | 80% | UI exists, logic missing |
+| Media Import & Library | 20% | UI only |
+| Core Editing Tools | 10% | Menu items exist |
+| Playback Engine | 15% | Timer exists |
+| Service Implementations | 25% | Stubs exist |
+| Event Arg Completeness | 60% | Some properties missing |
+| Event Handler Signatures | 40% | Several compile errors |
+| Nullability / Code Quality | 30% | Many warnings |
+| Build & Stability | 20% | Currently fails to compile |
+
+**Weighted Phase 1 completion: ~48%**
+
+## Known Blocker
+
+At the latest full project level, you had 263 tests with 257 passing and 6 skipped.  
+However, the current working branch may have 45+ compile errors and 64+ warnings.
+
+This means:
+
+> You cannot trust the test count until the build is green.
+
+## Next Milestone
+
+Make Phase 1 both compile and run end-to-end:
+
+```text
+Import media
+  -> Add to timeline
+  -> Playback moves playhead
+  -> Split / Trim / Ripple / Roll
+  -> Undo / Redo
+  -> Save project
+  -> Reopen project
+```
+
+When that works in a real UI session, Phase 1 is truly complete.
+```
+
+---
+
+### `Phase1_Backlog.md`
+
+```markdown
+# Phase 1 Backlog
+
+> Work items are ordered by priority.  
+> Each item must end with a clean build and passing tests.
+
+## BL-000 — Make Build Green
+
+- Fix all compile errors.
+- Fix event handler signatures:
+  - `EventHandler<TEventArgs>` pattern.
+  - `(object sender, TEventArgs e)` signature.
+- Fix missing event args properties:
+  - `ClipAddedToTrackEventArgs`
+  - `ClipRemovedFromTrackEventArgs`
+  - `MediaAddedEventArgs`
+  - `MediaRemovedEventArgs`
+  - `ProjectOpenedEventArgs`
+  - `CurrentPositionChangedEventArgs`
+- Fix nullability warnings that cause noise.
+- Reduce warnings where practical.
+- Run all existing tests.
+
+**Done when:** `dotnet build` has 0 errors and tests pass.
+
+---
+
+## BL-001 — Implement ProjectService
+
+- Add `CreateProject()`.
+- Add `OpenProject()`.
+- Add `SaveProject()`.
+- Add `SaveProjectAs()`.
+- Add `GetRecentProjects()`.
+- Add `AddMediaToProject()`.
+- Add `RemoveMediaFromProject()`.
+- Serialize/deserialize:
+  - Media library.
+  - Tracks.
+  - Clips.
+  - Timeline position.
+
+**Done when:** Save/load round-trip works in tests.
+
+---
+
+## BL-002 — Implement MediaService
+
+- Add `GetMediaFiles()`.
+- Add `AddMediaFile()`.
+- Add `RemoveMediaFile()`.
+- Validate supported media extensions.
+- Generate thumbnails using FFmpeg or a placeholder.
+- Extract duration and resolution.
+- Raise `MediaAdded` / `MediaRemoved` events.
+
+**Done when:** Imported media appears in library and project.
+
+---
+
+## BL-003 — Implement TimelineService
+
+- Add `AddTrack()`.
+- Add `RemoveTrack()`.
+- Add `AddClipToTrack()`.
+- Add `RemoveClipFromTrack()`.
+- Add `MoveClipToTrack()`.
+- Raise timeline update events.
+- Maintain current position.
+- Play, pause, stop methods.
+
+**Done when:** Timeline service can be tested without UI.
+
+---
+
+## BL-004 — Implement Playback Engine
+
+- Connect playback timer tick.
+- Advance playhead based on project FPS.
+- Fire `CurrentPositionChanged` events.
+- Update playhead in timeline UI.
+- Render placeholder frames in preview.
+
+**Done when:** Spacebar playback advances playhead.
+
+---
+
+## BL-005 — Media Library UI Integration
+
+- Wire "Add Media" toolbar/menu to `MediaService`.
+- Display media files in `MediaListView`.
+- Add drag/drop support from library to timeline.
+- Add file dialog support.
+- Show thumbnails and metadata.
+
+**Done when:** User can import media and see it.
+
+---
+
+## BL-006 — Core Editing Commands
+
+- Implement `TrimStartCommand`.
+- Implement `TrimEndCommand`.
+- Implement `SplitClipCommand`.
+- Implement `RippleDeleteCommand`.
+- Implement `RollEditCommand`.
+- Wire commands to `ICommandInvoker`.
+- Implement undo/redo.
+
+**Done when:** Commands modify timeline and can be undone.
+
+---
+
+## BL-007 — Keyboard Shortcuts and Menu Actions
+
+- Space = Play/Pause.
+- Ctrl+B = Split at playhead.
+- Ctrl+Z = Undo.
+- Ctrl+Y / Ctrl+Shift+Z = Redo.
+- T = Trim start? (optional)
+- R = Roll? (optional)
+
+**Done when:** Shortcuts match menu/toolbar actions.
+
+---
+
+## BL-008 — End-to-End Save/Load Tests
+
+- Create project.
+- Import media.
+- Add track.
+- Add clip.
+- Split clip.
+- Trim clip.
+- Save project.
+- Reopen project.
+- Assert timeline state matches.
+
+**Done when:** Automated integration test passes.
+
+---
+
+## BL-009 — Manual Smoke Test
+
+Create a test checklist:
+
+1. Launch app.
+2. New project.
+3. Import 3 media files.
+4. Add video/audio to timeline.
+5. Play / Pause / Stop.
+6. Split at playhead.
+7. Trim clip.
+8. Ripple delete.
+9. Undo all actions.
+10. Save project.
+11. Open project.
+12. Confirm timeline looks the same.
+
+**Done when:** A human can follow the checklist successfully.
+```
+
+---
+
+### `Phase1_Loop_Engineer_Prompt.md`
+
+```markdown
+# Loop Engineer Prompt
+
+Copy and paste this prompt into your team channel, ticket, or AI coding assistant.
+
+---
+
+You are the **Loop Engineer** for **Willi AI Editor Pro – Phase 1**.
+
+Your job is to complete Phase 1 in small, safe, verified loops.  
+Never make large changes in one jump. Never leave the build broken.
+
+## Workflow
+
+Repeat this loop:
+
+1. Run `dotnet build` and `dotnet test`.
+2. Record the current baseline in a short note.
+3. Pick one task from `Phase1_Backlog.md`.
+4. Read the relevant code carefully.
+5. Implement the smallest possible change to satisfy that task.
+6. Run `dotnet build` again.
+7. Fix all compile errors immediately.
+8. Run `dotnet test` again.
+9. Add or update tests for any new behavior you added.
+10. Make sure no existing tests regress.
+11. Update `Phase1_Implementation_Status.md`:
+    - Mark completed work.
+    - Add notes about any problems.
+12. Commit your changes.
+13. Pick the next task.
+
+## Rules
+
+- Use the existing architecture:
+  - Clean Architecture.
+  - Dependency Injection.
+  - EventBus.
+  - Command pattern.
+- Do not create parallel services or new abstractions.
+- Do not refactor unrelated code.
+- Do not implement Phase 2+ features.
+- Do not add paid API dependencies.
+- If a task requires changing code outside the task, STOP and document the dependency.
+- If a task is unclear, ask before coding.
+- Keep changes small enough to review.
+
+## Definition of Done for Each Task
+
+- `dotnet build` has **0 errors**.
+- `dotnet test` passes.
+- The feature or fix is covered by a test where practical.
+- No new warnings caused by your changes.
+- The app still launches or can be manually smoke-tested.
+- The backlog item is checked off.
+- The status document is updated.
+
+## How to Work Without Errors
+
+- Build after every meaningful change.
+- Use small commits.
+- Read existing code before writing new code.
+- Prefer the simplest implementation that works.
+- If something feels too big, split it into smaller steps.
+- Never ignore a compile error.
+- Never ignore a failing test.
+- Never write code that depends on an unimplemented service.
+
+## First Task
+
+Start with **BL-000 — Make Build Green**.
+
+Do not move on to new features until the build is clean.
+```
+```
+
+---
+
+**What to do now:**
+
+1. Create a `docs/phase1/` folder in your project.
+2. Add these four MD files.
+3. Give your team `Phase1_Loop_Engineer_Prompt.md`.
+4. Tell them to start with `BL-000`.
+5. Once the build is green, move through the backlog in order.
+
+That forces the team to work in a reliable loop instead of adding more architecture while the product still cannot compile.

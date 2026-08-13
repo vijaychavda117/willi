@@ -1,0 +1,15 @@
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\bin\Release\net8.0\WilliAIEditorPro.Services.deps.json
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\bin\Release\net8.0\WilliAIEditorPro.Services.dll
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\bin\Release\net8.0\WilliAIEditorPro.Services.pdb
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\bin\Release\net8.0\WilliAIEditorPro.Core.dll
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\bin\Release\net8.0\WilliAIEditorPro.Core.pdb
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\WilliAIEditorPro.Services.csproj.AssemblyReference.cache
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\WilliAIEditorPro.Services.GeneratedMSBuildEditorConfig.editorconfig
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\WilliAIEditorPro.Services.AssemblyInfoInputs.cache
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\WilliAIEditorPro.Services.AssemblyInfo.cs
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\WilliAIEditorPro.Services.csproj.CoreCompileInputs.cache
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\WilliAIE.849ABCA4.Up2Date
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\WilliAIEditorPro.Services.dll
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\refint\WilliAIEditorPro.Services.dll
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\WilliAIEditorPro.Services.pdb
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Services\obj\Release\net8.0\ref\WilliAIEditorPro.Services.dll

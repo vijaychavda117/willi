@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{613C3C92-C7C4-4ED3-AA8F-B294EA3925DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WilliAIEditorPro.App", "src\WilliAIEditorPro.App\WilliAIEditorPro.App.csproj", "{875B3DD5-D332-4D35-A335-500DA87AB59A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WilliAIEditorPro.Core", "src\WilliAIEditorPro.Core\WilliAIEditorPro.Core.csproj", "{7DB3FC35-F35F-4E96-A2B3-EFD2A5BD3810}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WilliAIEditorPro.Services", "src\WilliAIEditorPro.Services\WilliAIEditorPro.Services.csproj", "{3F99F157-D1AF-4586-899C-76D0B33AB5BC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{A8F7635D-0842-49C7-9567-38E7BAC120EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WilliAIEditorPro.Tests", "tests\WilliAIEditorPro.Tests\WilliAIEditorPro.Tests.csproj", "{D3161F68-FC61-49C1-A8F3-52D12A189430}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{875B3DD5-D332-4D35-A335-500DA87AB59A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{875B3DD5-D332-4D35-A335-500DA87AB59A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{875B3DD5-D332-4D35-A335-500DA87AB59A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{875B3DD5-D332-4D35-A335-500DA87AB59A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DB3FC35-F35F-4E96-A2B3-EFD2A5BD3810}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DB3FC35-F35F-4E96-A2B3-EFD2A5BD3810}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DB3FC35-F35F-4E96-A2B3-EFD2A5BD3810}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DB3FC35-F35F-4E96-A2B3-EFD2A5BD3810}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F99F157-D1AF-4586-899C-76D0B33AB5BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F99F157-D1AF-4586-899C-76D0B33AB5BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F99F157-D1AF-4586-899C-76D0B33AB5BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F99F157-D1AF-4586-899C-76D0B33AB5BC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D3161F68-FC61-49C1-A8F3-52D12A189430}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3161F68-FC61-49C1-A8F3-52D12A189430}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3161F68-FC61-49C1-A8F3-52D12A189430}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3161F68-FC61-49C1-A8F3-52D12A189430}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{875B3DD5-D332-4D35-A335-500DA87AB59A} = {613C3C92-C7C4-4ED3-AA8F-B294EA3925DC}
+		{7DB3FC35-F35F-4E96-A2B3-EFD2A5BD3810} = {613C3C92-C7C4-4ED3-AA8F-B294EA3925DC}
+		{3F99F157-D1AF-4586-899C-76D0B33AB5BC} = {613C3C92-C7C4-4ED3-AA8F-B294EA3925DC}
+		{D3161F68-FC61-49C1-A8F3-52D12A189430} = {A8F7635D-0842-49C7-9567-38E7BAC120EB}
+	EndGlobalSection
+EndGlobal

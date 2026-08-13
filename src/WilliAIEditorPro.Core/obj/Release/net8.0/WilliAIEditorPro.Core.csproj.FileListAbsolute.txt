@@ -1,0 +1,11 @@
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\bin\Release\net8.0\WilliAIEditorPro.Core.deps.json
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\bin\Release\net8.0\WilliAIEditorPro.Core.dll
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\bin\Release\net8.0\WilliAIEditorPro.Core.pdb
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\obj\Release\net8.0\WilliAIEditorPro.Core.GeneratedMSBuildEditorConfig.editorconfig
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\obj\Release\net8.0\WilliAIEditorPro.Core.AssemblyInfoInputs.cache
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\obj\Release\net8.0\WilliAIEditorPro.Core.AssemblyInfo.cs
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\obj\Release\net8.0\WilliAIEditorPro.Core.csproj.CoreCompileInputs.cache
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\obj\Release\net8.0\WilliAIEditorPro.Core.dll
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\obj\Release\net8.0\refint\WilliAIEditorPro.Core.dll
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\obj\Release\net8.0\WilliAIEditorPro.Core.pdb
+V:\will video editing\will mir pro v1\source code\src\WilliAIEditorPro.Core\obj\Release\net8.0\ref\WilliAIEditorPro.Core.dll

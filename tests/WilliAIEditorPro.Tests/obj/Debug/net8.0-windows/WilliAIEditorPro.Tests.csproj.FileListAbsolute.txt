@@ -1,0 +1,6 @@
+V:\will video editing\will mir pro v1\source code\tests\WilliAIEditorPro.Tests\bin\Debug\net8.0-windows\CoverletSourceRootsMapping_WilliAIEditorPro.Tests
+V:\will video editing\will mir pro v1\source code\tests\WilliAIEditorPro.Tests\obj\Debug\net8.0-windows\WilliAIEditorPro.Tests.csproj.AssemblyReference.cache
+V:\will video editing\will mir pro v1\source code\tests\WilliAIEditorPro.Tests\obj\Debug\net8.0-windows\WilliAIEditorPro.Tests.GeneratedMSBuildEditorConfig.editorconfig
+V:\will video editing\will mir pro v1\source code\tests\WilliAIEditorPro.Tests\obj\Debug\net8.0-windows\WilliAIEditorPro.Tests.AssemblyInfoInputs.cache
+V:\will video editing\will mir pro v1\source code\tests\WilliAIEditorPro.Tests\obj\Debug\net8.0-windows\WilliAIEditorPro.Tests.AssemblyInfo.cs
+V:\will video editing\will mir pro v1\source code\tests\WilliAIEditorPro.Tests\obj\Debug\net8.0-windows\WilliAIEditorPro.Tests.csproj.CoreCompileInputs.cache
