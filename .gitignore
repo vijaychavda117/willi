@@ -1,0 +1,51 @@
+# Build artifacts
+[Bb]in/
+[Oo]bj/
+[Rr]elease/
+[Dd]ebug/
+*.dll
+*.exe
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+*.runtimeconfig.dev.json
+
+# Test artifacts
+TestResults/
+*.trx
+*.coverage
+*.cobertura.xml
+
+# IDE
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Logs
+*.log
+
+# User-specific
+*.user
+*.suo
+
+# Build output
+*.tmp
+*.temp
+
+# Obsidian
+.obsidian/
+
+# Backup files
+*.bak
+*.orig
