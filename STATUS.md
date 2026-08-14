@@ -1,3 +1,29 @@
+# Ticket Status: FEAT-015 - Logging / Telemetry
+
+## Summary
+Implemented structured logging and telemetry infrastructure with file, in-memory, and composite loggers, plus metrics collection.
+
+## Changes Made
+1. **ILogger / LogLevel / LogEntry** - Core logging abstractions
+2. **FileLogger** - Thread-safe file logging with directory creation
+3. **InMemoryLogger** - Async in-memory log collection with level filtering
+4. **CompositeLogger** - Multi-sink logging (file + memory + custom)
+5. **TelemetryService** - Metrics recording (values, counters, averages) with snapshots
+6. **Tests** - Added `LoggingTests` with 6 test cases covering file, memory, composite logging, and telemetry metrics
+
+## Verification
+- All existing tests pass (42/42)
+- Build succeeds with 0 errors, 0 new warnings
+- FileLogger writes timestamped entries to disk, creates directories
+- InMemoryLogger collects entries with async level filtering
+- CompositeLogger fans out to multiple sinks
+- TelemetryService records metrics, counters, computes averages
+
+## Status
+��� DONE - Ready for review
+
+---
+
 # Ticket Status: FEAT-014 - Error Handling / Resilience
 
 ## Summary
