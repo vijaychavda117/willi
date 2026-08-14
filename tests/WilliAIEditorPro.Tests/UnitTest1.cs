@@ -749,55 +749,55 @@ public class KeyboardShortcutTests
         form.Close();
     }
 }
+    public class MissingCommandsTests
+    {
+        private readonly IProjectService _projectService;
+        private readonly string _testDirectory;
 
-public class MissingCommandsTests
-{
-    private readonly IProjectService _projectService;
-    private readonly string _testDirectory;
+        public MissingCommandsTests()
+        {
+            _projectService = new ProjectService();
+            _testDirectory = Path.Combine(Path.GetTempPath(), "WilliAIEditorProTests", Guid.NewGuid().ToString());
+            Directory.CreateDirectory(_testDirectory);
+        }
 
-     public MissingCommandsTests()
-     {
-         _projectService = new ProjectService();
-         _testDirectory = Path.Combine(Path.GetTempPath(), "WilliAIEditorProTests", Guid.NewGuid().ToString());
-         Directory.CreateDirectory(_testDirectory);
-     }
+        [Fact]
+        public void ProjectService_TrimEndCommand_CanBeUndone()
+        {
+            // Arrange
+            var project = _projectService.CreateProject("Trim End Test");
+            var originalDuration = TimeSpan.FromSeconds(10);
+            var clip = new Clip
+            {
+                MediaItemId = Guid.NewGuid(),
+                Name = "Test Clip",
+                TimelineStart = TimeSpan.FromSeconds(2),
+                Duration = originalDuration,
+                TrackIndex = 0
+            };
 
-      [Fact]
-      public void ProjectService_TrimEndCommand_CanBeUndone()
-      {
-          // Arrange
-          var project = _projectService.CreateProject("Trim End Test");
-          var originalDuration = TimeSpan.FromSeconds(10);
-          var clip = new Clip
-          {
-              MediaItemId = Guid.NewGuid(),
-              Name = "Test Clip",
-              TimelineStart = TimeSpan.FromSeconds(2),
-              Duration = originalDuration,
-              TrackIndex = 0
-          };
+            _projectService.AddClip(project, clip, 0);
 
-          _projectService.AddClip(project, clip, 0);
+            // Act - Trim end by 3 seconds (should reduce duration from 10s to 7s)
+            var trimAmount = TimeSpan.FromSeconds(3);
+            var expectedDuration = originalDuration - trimAmount; // 10s - 3s = 7s
+            var expectedEnd = clip.TimelineStart + expectedDuration; // 2s + 7s = 9s
 
-          // Act - Trim end by 3 seconds (should reduce duration from 10s to 7s)
-          var trimAmount = TimeSpan.FromSeconds(3);
-          var expectedEnd = clip.TimelineStart + (originalDuration - trimAmount); // 2s + (10s - 3s) = 2s + 7s = 9s
+            _projectService.TrimEnd(project, clip, expectedEnd);
 
-          _projectService.TrimEnd(project, clip, expectedEnd);
+            // Assert
+            Assert.Equal(expectedDuration, project.Tracks[0].Clips[0].Duration);
 
-          // Assert
-          Assert.Equal(originalDuration - trimAmount, project.Tracks[0].Clips[0].Duration); // 10s - 3s = 7s
+            // Act - Undo
+            _projectService.Undo(project);
 
-          // Act - Undo
-          _projectService.Undo(project);
+            // Assert
+            Assert.Equal(originalDuration, project.Tracks[0].Clips[0].Duration);
 
-          // Assert
-          Assert.Equal(originalDuration, project.Tracks[0].Clips[0].Duration);
+            // Act - Redo
+            _projectService.Redo(project);
 
-          // Act - Redo
-          _projectService.Redo(project);
-
-          // Assert
-          Assert.Equal(originalDuration - trimAmount, project.Tracks[0].Clips[0].Duration); // 10s - 3s = 7s
-      }
-}
+            // Assert
+            Assert.Equal(expectedDuration, project.Tracks[0].Clips[0].Duration);
+        }
+    }

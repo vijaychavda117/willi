@@ -1,3 +1,24 @@
+# Ticket Status: FEAT-013 - Settings / Preferences
+
+## Summary
+Implemented application-wide preferences service for storing user settings (theme, window size, recent projects) with JSON persistence.
+
+## Changes Made
+1. **PreferenceService** - New service in `WilliAIEditorPro.Services` for loading/saving user preferences to JSON file
+2. **UserPreferences** - Record type with Theme, WindowWidth, WindowHeight, RecentProjects properties with sensible defaults
+3. **Tests** - Added `PreferenceServiceTests` with 2 test cases covering save/load and default fallback
+
+## Verification
+- All existing tests pass (30/30)
+- Build succeeds with 0 errors, 0 new warnings (pre-existing warnings only)
+- Preference service saves/loads correctly to JSON file
+- Default preferences returned when no file exists
+
+## Status
+��� DONE - Ready for review
+
+---
+
 # Ticket Status: FEAT-001 - Undo/Redo Stack
 
 ## Summary
@@ -20,4 +41,4 @@ Implemented undo/redo functionality for timeline editing operations as specified
 - None - implementation fully satisfies BL-006 acceptance criteria: "Commands modify timeline and can be undone"
 
 ## Status
-��✅ DONE - Ready for review
+��� DONE - Ready for review

@@ -235,6 +235,8 @@ public partial class Form1 : Form
         _timelineControl.PlayheadPositionChanged += OnPlayheadPositionChanged;
         _timelineControl.ClipSelected += OnClipSelected;
         _timelineControl.ClipMoved += OnClipMoved;
+        _timelineControl.ClipTrimmed += OnClipTrimmed;
+        _timelineControl.ClipSplit += OnClipSplit;
         layout.Controls.Add(_timelineControl, 0, 0);
 
         _previewControl = new PreviewControl { Dock = DockStyle.Fill };
@@ -368,12 +370,45 @@ public partial class Form1 : Form
         }
     }
 
-    private void OnClipMoved(object? sender, Clip clip)
-    {
-        // Clip moved on timeline
-        _timelineControl.Invalidate();
-        UpdateUndoRedoButtons();
-    }
+     private void OnClipMoved(object? sender, Clip clip)
+     {
+         // Clip moved on timeline
+         _timelineControl.Invalidate();
+         UpdateUndoRedoButtons();
+     }
+
+      private void OnClipTrimmed(object? sender, ClipTrimmedEventArgs e)
+      {
+          if (CurrentProject == null || _projectService == null) return;
+
+          if (e.Handle == TrimHandle.Left)
+          {
+              _projectService.TrimStart(CurrentProject, e.Clip, e.Clip.TimelineStart);
+          }
+          else if (e.Handle == TrimHandle.Right)
+          {
+              _projectService.TrimEnd(CurrentProject, e.Clip, e.Clip.TimelineStart + e.Clip.Duration);
+          }
+
+          _timelineControl.Invalidate();
+          UpdateUndoRedoButtons();
+      }
+
+     private void OnClipSplit(object? sender, Clip clip)
+     {
+         if (CurrentProject == null || _projectService == null) return;
+         
+         // For split, we need to split at the current playhead position
+         // The TimelineControl already created the second clip, so we just need to
+         // adjust the original clip's duration to match the split point
+         var splitPosition = _timelineControl.PlayheadPosition;
+         if (splitPosition > clip.TimelineStart && splitPosition < clip.TimelineStart + clip.Duration)
+         {
+             _projectService.SplitClip(CurrentProject, clip, splitPosition);
+             _timelineControl.Invalidate();
+             UpdateUndoRedoButtons();
+         }
+     }
 
     private void OnUndoClick(object? sender, EventArgs e)
     {

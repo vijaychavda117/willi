@@ -29,13 +29,11 @@ public sealed class TimelineControl : Control
     public event EventHandler<Clip>? ClipSelected;
     public event EventHandler<Clip>? ClipMoved;
     public event EventHandler<Clip>? ClipDurationChanged;
-    public event EventHandler<Clip>? ClipTrimmed;
+    public event EventHandler<ClipTrimmedEventArgs>? ClipTrimmed;
     public event EventHandler<Clip>? ClipSplit;
 
     private bool _isTrimmingClip;
     private TrimHandle _trimHandle;
-
-    private enum TrimHandle { Left, Right }
 
     public TimelineControl()
     {
@@ -412,7 +410,7 @@ public sealed class TimelineControl : Control
                 {
                     _draggedClip.TimelineStart = clampedStart;
                     _draggedClip.Duration = newDuration;
-                    ClipTrimmed?.Invoke(this, _draggedClip);
+                    ClipTrimmed?.Invoke(this, new ClipTrimmedEventArgs(_draggedClip, TrimHandle.Left));
                 }
             }
             else if (_trimHandle == TrimHandle.Right)
@@ -425,7 +423,7 @@ public sealed class TimelineControl : Control
                 if (newDuration > TimeSpan.FromSeconds(0.1))
                 {
                     _draggedClip.Duration = newDuration;
-                    ClipTrimmed?.Invoke(this, _draggedClip);
+                    ClipTrimmed?.Invoke(this, new ClipTrimmedEventArgs(_draggedClip, TrimHandle.Right));
                 }
             }
             Invalidate();
