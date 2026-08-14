@@ -1,3 +1,30 @@
+# Ticket Status: FEAT-016 - Performance / Optimization
+
+## Summary
+Implemented core performance primitives including object pooling, LRU caching, batch processing, string interning, and allocation-free value arrays.
+
+## Changes Made
+1. **ObjectPool<T>** - Thread-safe object pooling with configurable max size and factory
+2. **LRUCache<TKey, TValue>** - Thread-safe LRU cache with O(1) get/set operations
+3. **BatchProcessor<T>** - Configurable batch processing with size/time-based flushing
+4. **StringInternPool** - String deduplication to reduce allocations
+5. **ValueArray<T>** - Allocation-free growable array struct
+6. **Tests** - Added `PerformanceTests` with 7 test cases covering all primitives
+
+## Verification
+- All existing tests pass (49/49)
+- Build succeeds with 0 errors, 0 new warnings
+- ObjectPool reuses instances, creates new when pool exhausted
+- LRUCache evicts LRU items, updates access order on get
+- BatchProcessor processes in configurable batches with time-based flushing
+- StringInternPool deduplicates strings, reduces allocations
+- ValueArray avoids allocations, provides ReadOnlySpan access
+
+## Status
+��� DONE - Ready for review
+
+---
+
 # Ticket Status: FEAT-015 - Logging / Telemetry
 
 ## Summary
@@ -7,9 +34,9 @@ Implemented structured logging and telemetry infrastructure with file, in-memory
 1. **ILogger / LogLevel / LogEntry** - Core logging abstractions
 2. **FileLogger** - Thread-safe file logging with directory creation
 3. **InMemoryLogger** - Async in-memory log collection with level filtering
-4. **CompositeLogger** - Multi-sink logging (file + memory + custom)
-5. **TelemetryService** - Metrics recording (values, counters, averages) with snapshots
-6. **Tests** - Added `LoggingTests` with 6 test cases covering file, memory, composite logging, and telemetry metrics
+3. **CompositeLogger** - Multi-sink logging (file + memory + custom)
+4. **TelemetryService** - Metrics recording (values, counters, averages) with snapshots
+5. **Tests** - Added `LoggingTests` with 6 test cases covering file, memory, composite logging, and telemetry metrics
 
 ## Verification
 - All existing tests pass (42/42)
