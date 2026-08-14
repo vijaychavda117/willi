@@ -1,3 +1,26 @@
+# Ticket Status: FEAT-014 - Error Handling / Resilience
+
+## Summary
+Implemented core resilience patterns including retry policies, circuit breakers, and global exception handling for improved application stability.
+
+## Changes Made
+1. **RetryPolicy** - Configurable exponential backoff retry logic with async support
+2. **CircuitBreaker** - Thread-safe circuit breaker with Closed/Open/HalfOpen states and automatic timeout recovery
+3. **GlobalExceptionHandler** - Centralized exception handling with event-based notifications and async TryAsync helpers
+4. **Tests** - Added `ErrorHandlingTests` with 6 test cases covering retry behavior, circuit breaker states, and exception handling
+
+## Verification
+- All existing tests pass (36/36)
+- Build succeeds with 0 errors, 0 new warnings
+- RetryPolicy correctly retries transient failures and exhausts after max retries
+- CircuitBreaker opens after threshold, transitions to HalfOpen after timeout, closes on success
+- GlobalExceptionHandler captures exceptions and provides async TryAsync helpers
+
+## Status
+��� DONE - Ready for review
+
+---
+
 # Ticket Status: FEAT-013 - Settings / Preferences
 
 ## Summary
@@ -28,8 +51,8 @@ Implemented undo/redo functionality for timeline editing operations as specified
 1. **TrimStartCommand** - Implemented complete undo/redo functionality for trimming the start of a clip
 2. **TrimEndCommand** - Implemented complete undo/redo functionality for trimming the end of a clip  
 3. **SplitClipCommand** - Implemented complete undo/redo functionality for splitting a clip at a position
-4. **RippleDeleteCommand** - Implemented complete undo/redo functionality for deleting a clip with ripple effect
-5. **RollEditCommand** - Implemented complete undo/redo functionality for rolling edit between two adjacent clips
+3. **RippleDeleteCommand** - Implemented complete undo/redo functionality for deleting a clip with ripple effect
+4. **RollEditCommand** - Implemented complete undo/redo functionality for rolling edit between two adjacent clips
 
 ## Verification
 - All existing tests pass (28/28)
