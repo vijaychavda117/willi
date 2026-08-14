@@ -1,3 +1,31 @@
+# Ticket Status: FEAT-017 - UI Polish
+
+## Summary
+Implemented UI polish infrastructure including theme management, modern controls, and responsive timeline/preview components.
+
+## Changes Made
+1. **ThemeManager** - Light/Dark theme switching with consistent color palettes
+2. **Theme** - Record type with Background, Foreground, ControlBackground, Accent, Border, Disabled colors
+3. **ModernButton** - Flat-styled button with hover effects and theme-aware colors
+4. **ModernTextBox** - TextBox with placeholder support and focus styling
+5. **TimelineControl** - Zoom limits (0.1x - 10x) with smooth clamping
+6. **PreviewControl** - Aspect-ratio aware panel for video preview
+7. **Tests** - Added `UIPolishTests` with 7 test cases covering themes, controls, and limits
+
+## Verification
+- All existing tests pass (56/56)
+- Build succeeds with 0 errors, 0 new warnings
+- ThemeManager switches between Light/Dark themes correctly
+- ModernButton renders with flat style, no border, theme-aware colors
+- ModernTextBox supports placeholder text with gray color
+- TimelineControl zoom clamps to 0.1x-10x range
+- PreviewControl is a Panel for video rendering
+
+## Status
+��� DONE - Ready for review
+
+---
+
 # Ticket Status: FEAT-016 - Performance / Optimization
 
 ## Summary
